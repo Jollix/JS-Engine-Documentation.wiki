@@ -92,7 +92,7 @@ C этого файла начинается генерация. Сам гене
                 [basic]
                 [extend]
                 
-            [sidelibs]
+            [sidelibs] //- сторонние библиотеки
             
         [css]
         [html]
@@ -104,3 +104,42 @@ C этого файла начинается генерация. Сам гене
     config.css
     config.html
     
+
+## Последовательность действий JS при первичной загрузке (можно смотреть в config.js):
+* engine/engine_init - инициализируем двигло - сдесь создаются базовые функции, модели(но не экземпляры) и обработчики
+* sidelibs - добавляем сторонние библиотеки
+* далее добавляем обьекты
+* jollix/basic/conf
+* project/basic/conf
+* jollix/basic/parse
+* project/basic/parse
+* jollix/basic/protocol
+* project/basic/protocol
+* jollix/basic/svg
+* project/basic/svg
+* jollix/basic/log
+* project/basic/log
+* jollix/basic/subprogram
+* project/basic/subprogram
+* jollix/basic/storage
+* project/basic/storage
+* jollix/basic/layer
+* project/basic/layer
+* jollix/basic/validator
+* project/basic/validator
+* jollix/basic/adapter
+* project/basic/adapter
+* jollix/basic/view
+* project/basic/view
+* jollix/basic/pop
+* project/basic/pop
+* jollix/basic/processor
+* project/basic/processor
+* jollix/basic/event
+* project/basic/event
+* jollix/basic/scenario
+* project/basic/scenario
+* стартуем логику - это происходит в jollix/scenario/localization, затем этот сценарий запускает project/scenario/page
+* project/scenario/page использует обьявленный функционал по своему усмотрению.
+
+Фактически Началом обработок можно считать project/scenario/page - именно отсюда все начинается, любое дальнейшее поведение инициировано этим файлом если не в полной мере, то косвено.
