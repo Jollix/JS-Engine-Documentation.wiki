@@ -32,14 +32,17 @@ Scope читает свой конфиг-файл сверху вниз, сле�
     #def x 12
     #def str Hello, world!
     
-    console.log('Start')
+    console.log('Start');
+    
     var test = %x + 1;
     console.log(test);
     #include dir/a
     console.log(test);
     #import dir
     console.log(test);
-    console.log('End')
+    
+    console.log('End');
+    #write compiled
 
 > Файл libs/js/dir/a.js
 
@@ -62,10 +65,9 @@ Scope читает свой конфиг-файл сверху вниз, сле�
 Стоит заметить что libs/js/dir/a.js не был подключен директивой `# import` т.к. в рамках этого Scope его уже поключали
 
 ###1.3 settings.cfg
+Файл обязательный. В данном файле можно обьявить глобальные, доступные из всех Scope переменные (с помощью конструкции `#def`).
 
 ###1.4 config.<Scope>
-> Расмотрим на примере Scope == js
-
-В корне сорсов (`/frontend/`) лежит файл config.js
+C этого файла начинается генерация. Сам генератор использует ТОЛЬКО `settings.cfg` и файлы `config.<Scope>`. Все остальные файлы нужно подключать.
 
 ## Структура
