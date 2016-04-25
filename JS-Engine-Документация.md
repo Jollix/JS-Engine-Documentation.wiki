@@ -1,5 +1,5 @@
 Документация рассматривает движок на состояние 25.05.2015 на примере проекта Anycash.
-Сорс лежит в `/frontend/` (далее <source_path>) итог генерации попадает в `/run/compiled/` (далее <compiled_path>).
+Сорс лежит в `/frontend/` (далее `<source_path>`) итог генерации попадает в `/run/compiled/` (далее `<compiled_path>`).
 
 ##1. Генерация
 Файл: `/frontend/frontGenerator.py`
