@@ -50,6 +50,16 @@ Scope читает свой конфиг-файл сверху вниз, сле�
     test += 4;
     console.log(%str);
 
+Выполняем compiled.js:
+
+    Start
+    13
+    15
+    Hello, world!
+    19
+    End
+
+Стоит заметить что libs/js/dir/a.js не был подключен директивой `# import` т.к. в рамках этого Scope его уже поключали
 
 ###1.3 settings.cfg
 
