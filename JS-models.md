@@ -16,6 +16,25 @@
 Далее его дополняют данные из соответствующих папок (как с моделями). Дописывать конф из других мест крайне нежелательно.
 
 ## editor
+Редактор - набор правил для управления базовым crud обьекта соответствующей серверной модели. Обьявление редактора выглядит так:
+
+    new eEditor(<name>, <type>, {
+        lvl: null,
+        form: function(obj) { return {}; },
+        hiddenForm: [],
+        langPrefix: null,
+        onsubmit:   function(data, obj) { log(data, obj); },
+        button:     function(obj) {
+            var node = cr('div', 'asBtn fa');
+            node.attach(cr('span').VAL('editor'));
+            return node;
+        }
+    });
+Детальнее расписывать не буду т.к. editor устарел, не его смену пришел editor2, однако стоит заметить, что даже в старом коде найти прямое создание editor весьма проблемно, т.к. в основном они обьявлены через функцию
+
+    ENGINE.prepEditor(<model>,<{data}>,<{customData}>);
+Суть которой в автоматическом создании editor с <type> create и update.
+
 ## editor2
 ## editorField
 ## event
