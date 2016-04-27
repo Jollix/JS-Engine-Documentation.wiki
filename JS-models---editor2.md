@@ -73,6 +73,27 @@
     }
 Схема может иметь произвольную вложенность. Конечным полем считается dict с ключом `_type`, при этом все ключи стоящие рядом с _type относятся к настройкам поля, а не к структуре обьекта.
 
-Возможна короткая запись пример:
-
+Возможна короткая запись, например:
 `val: 'text'` == `val: { _type: 'text' }`
+
+_type это имя `editorField`.
+Всего есть 2 универсальные настройки поля - required и unique, однако editorField может привносить свои настройки, например _type `dropdown` ожидает наличие `data` или `model`. Пример:
+
+    lang_id: {
+        _type: 'dropdown',
+        required: true,
+        model: 'lang'
+    }
+Стоит заметить, что для boolean существует короткий синтаксис:
+
+`{ _flag:'required,unique' }` == `{ required: true, unique: true }`
+
+### data.group
+Описывает группы полей.
+### data.order
+### data.objschema
+### data.defaultObject
+### data.readonly
+### data.cls
+### data.cast_method
+### data[other]
