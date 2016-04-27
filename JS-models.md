@@ -36,6 +36,29 @@
 Суть которой в автоматическом создании editor с <type> create и update.
 
 ## editor2
+Актуальный вариант редактора. Работает с произвольными методами, в отличии от editor создается сам по себе, без функции-обертки. Поддерживает наследование, сам следит за порядком, автоматически отслеживает зависимости (и запрашивает недостающие данные), умеет readonly режим. Важно отметить, что теперь за конкретные типы полей отвечает отдельная модель `editorField`. Конструктор:
+
+    new eEditor2(<model>, <type[s]>, {
+        inherit: <listString>,
+        level: <int>,
+        langPrefix: <string>,
+        schema: <schema>,
+        lschema: <schema>,
+        group: <groups>,
+        order: <listString>,
+        objschema: function(obj, data) {},
+        onshow: function(<node>, <obj>, <self>) {},
+        defaultObject: <dict>,
+        readonly: <bool>,
+        cls: <string>,
+        form_lang_selector: function(<self>, <lang-string>) {},
+        prep: <list>,
+        data_proxy: function(<obj>, <basedata>, <langdata>) {},
+        cast_method: <dict>
+    }, <is_direct>);
+* <model> - название модели, в основном указывается серверная модель, однако можно использовать любой идентификатор. Например в базовай поставки есть editor2 для модели `_page` - такой сервеной модели нет, но этот редактор используется в качестве основы для всех моделей нуждающихся в SEO-полях и остальной специфичной для страниц информации.
+* <type[s]> - тип, или перечень типов для этого editor2. Чаще всего здесь можно встретить crud-методы, иногда можно встретить `view` - специальный метод для просмотра без редактирования, подробнее об этом ниже.
+
 ## editorField
 ## event
 ## layer
