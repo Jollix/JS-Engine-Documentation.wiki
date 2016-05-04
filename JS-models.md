@@ -94,11 +94,11 @@
 * `unique` - boolean проверяет наличие обьектов с таким значением перед отправкой, блокирует submit
 * `nokey` - boolean скрывает лейбу
 * `validator` - function блокирует submit редактора до выполнения (если поле заполняли)
-* `require_validator` - function блокирует submit редактора до выполнения, если поле `required`
-* `placeholder` - string задумывался как placeholder для инпутов. До реализации не дошло.
-* `build` - function
-* `buildView` - 
-* `wrap` - 
+* `require_validator` - function блокирует submit до выполнения, если `required` true
+* `placeholder` - string задумывался как placeholder для инпутов. Не реализовано.
+* `build` - function конструктор инпута
+* `buildView` - function конструктор readonly
+* `wrap` - function обертка описывающая процедуру генерации общего блока, лейбу, информационный блок и инпут. Все 4 mondatory.
 * `onset` - 
 * `postprocess` - 
 * `autofill` - 
