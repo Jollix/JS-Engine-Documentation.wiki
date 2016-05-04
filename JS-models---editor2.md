@@ -187,6 +187,18 @@ boolean - установка данного флага как true допише�
 String дополнительный css-класс для вьюшки. В базовой поставке существует предустановленный класс `small` и `noLang` дающие отображение уменьшеного окна и окна без языкового селектора соответственно.
 
 ### data.cast_method
+словарь - позволяет указать, какой метод использовать вместо типа (type). Например:
 
+    prepEditor2('article','insert,update',{
+        schema: {
+            'title,content':'text'
+        },
+        order:'title,content',
+        cast_method: {
+            'update':'custom-update-method'
+        }
+    });
+
+Будет созданно 2 редактора - `EDITOR2.article.insert` и `EDITOR2.article.update`, однако редактор для метода `update` будет дергать метод `custom-update-method` вместо `update`.
 
 ### data[other]
