@@ -83,13 +83,16 @@
 `val: 'text'` == `val: { _type: 'text' }`
 
 _type это имя `editorField`.
-Всего есть 2 универсальные настройки поля - required и unique, однако editorField может привносить свои настройки, например _type `dropdown` ожидает наличие `data` или `model`. Пример:
+
+Чаще всего используются 2 универсальные настройки поля - required и unique, однако editorField может привносить свои(любые) настройки, например _type `dropdown` ожидает наличие `data` или `model`. Пример:
 
     lang_id: {
         _type: 'dropdown',
         required: true,
         model: 'lang'
     }
+Указаные в данном словаре ключи перепишут свои аналоги в параметрах editorField(см. описание editorField)
+
 Стоит заметить, что для boolean существует короткий синтаксис:
 
 `{ _flag:'required,unique' }` == `{ required: true, unique: true }`
