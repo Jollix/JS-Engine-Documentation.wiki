@@ -87,6 +87,18 @@
         autofill: f(node, data, obj) {}
     }
 
+Любой ключ можно переписать. Также может быть дописано произвольное кол-во своих ключей - все они будут доступны в конструкторе dom-репрезентаций.
+Очевидные поля required, unique, validator, placeholder описывать не буду.
+
+* `nokey` - boolean скрывает лейбу
+* `require_validator` - 
+* `build` - 
+* `buildView` - 
+* `wrap` - 
+* `onset` - 
+* `postprocess` - 
+* `autofill` - 
+
 ## event
 ## layer
 ## log
