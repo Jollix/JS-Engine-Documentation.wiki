@@ -39,6 +39,54 @@
 Актуальный вариант редактора. https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---editor2
 
 ## editorField
+Описывает отображение и поведение полей для editor2.
+Конструктор:
+
+    new eEditorField(<name>, <{data}>);
+    
+Дефотный `<{data}>` выглядит так:
+
+    {
+        required: false,
+        unique: false,
+        nokey: false,
+        validator: null,
+        require_validator: f(val) { return def(val) && val.rp(/\s+/g,'').length > 0; },
+        placeholder: '',
+        build: f(self, data) {
+            var newNode = cr('input').attr({type:'text'});
+            return newNode;
+        },
+        buildView: f(self, data) {
+            var newNode = cr('div');
+            return newNode;
+        },
+        wrap: f(self, data, is_readonly) {
+            var fullSet = cr('div','line');
+            var label = fullSet.cr('div','key');
+            var info = fullSet.cr('div','info');
+            var input;
+            if ( is_readonly ) {
+                input = self.data.buildView(self, data);
+            } else {
+                input = self.data.build(self, data);
+            }
+            
+            input.selfInfo = info;
+            fullSet.attach(input);
+            fullSet.cr('hr','wClear');
+            return {
+                fullSet : fullSet,
+                label   : label,
+                info    : info,
+                input   : input
+            };
+        },
+        onset: f(node, data, func) { tm(func); },
+        postprocess: f(self, data, nodes) {},
+        autofill: f(node, data, obj) {}
+    }
+
 ## event
 ## layer
 ## log
