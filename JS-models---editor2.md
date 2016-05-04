@@ -195,10 +195,13 @@ String дополнительный css-класс для вьюшки. В ба�
         },
         order:'title,content',
         cast_method: {
-            'update':'custom-update-method'
+            'update':'upsert'
         }
     });
 
-Будет созданно 2 редактора - `EDITOR2.article.insert` и `EDITOR2.article.update`, однако редактор для метода `update` будет дергать метод `custom-update-method` вместо `update`.
+Будет созданно 2 редактора - `EDITOR2.article.insert` и `EDITOR2.article.update`, однако редактор для метода `update` будет дергать метод `upsert` вместо `update`.
+
+### data.data_proxy
+Функция для модификации итоговых данных перед отправкой. Синаксис: `data.data_proxy(obj, data, langdata)` где obj - обьект с которым работает editor2, data - неязыковые данные, langdata - словарь ключ-язык(en,ru), значение - данные для этого языка
 
 ### data[other]
