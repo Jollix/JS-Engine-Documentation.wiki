@@ -88,11 +88,15 @@
     }
 
 Любой ключ можно переписать. Также может быть дописано произвольное кол-во своих ключей - все они будут доступны в конструкторе dom-репрезентаций.
-Очевидные поля required, unique, validator, placeholder описывать не буду.
+В момент коструирования editor2 передает свой набор параметров, которым спопсобен переписать любые из данных полей.
 
+* `required` - boolean запрещает submit редактора до выполнения `require_validator`
+* `unique` - boolean проверяет наличие обьектов с таким значением перед отправкой, блокирует submit
 * `nokey` - boolean скрывает лейбу
-* `require_validator` - 
-* `build` - 
+* `validator` - function блокирует submit редактора до выполнения (если поле заполняли)
+* `require_validator` - function блокирует submit редактора до выполнения, если поле `required`
+* `placeholder` - string задумывался как placeholder для инпутов. До реализации не дошло.
+* `build` - function
 * `buildView` - 
 * `wrap` - 
 * `onset` - 
