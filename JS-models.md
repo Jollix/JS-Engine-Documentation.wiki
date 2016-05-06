@@ -218,7 +218,7 @@
     LM.go(<href>)
     
 Получив подобную комманду менеджер слоев определит, в каком слое нужно отобразить контент, затем выдаст комманду этому слою на переход.
-В файле `libs/js/project/engineConf.js` определен CONF.engine.layer - это и есть конфиг путей, по которому LM определяет, какой слой отправить по ссылке.
+В файле `libs/js/project/engineConf.js` определен `CONF.engine.layer` - это и есть конфиг путей, по которому `LM` определяет, какой слой отправить по ссылке.
 
 Пример:
 
@@ -236,6 +236,49 @@
             "///settings/".split('/')
         ]
     }
+    
+Пример слоя main:
+
+    new eLayer('main', {
+        dom: document,
+        select: CONF.engine.dynamicPageSelectors,
+        ontravel: function(l, params) {
+            
+            ENGINE.apiPageWork();
+            
+            if ( params && !params.is_fetchPos ) {
+                ENGINE.clear();
+                SCENARIO.page.run();
+            }
+            
+            EVENT.emit('goPage');
+        }
+    });
+    
+Пример слоя pop:
+
+    new eLayer('pop', {
+        select: CONF.engine.dynamicPopSelectors,
+        parent: 'main',
+        fetchLang: function(){},
+        ontravel: function(self, params) {
+            if ( self.dom._currentPop != POP.window ) {
+                POP.window.show(self.dom);
+            }
+            if ( params && !params.is_fetchPos ) {
+                ENGINE.processDom(self.dom);
+            }
+        },
+        hide: function() {
+            POP.window.hide({noOnHide:true});
+        }
+    });
+
+    LAYER.pop.dom._onpopclose = function() {
+        LAYER.main.go();
+    }
+
+    LAYER.pop.dom.cr('div','content');
 
 ## log
 ## parse
