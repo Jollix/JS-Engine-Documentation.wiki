@@ -12,6 +12,7 @@
 
 Рабочие экзкмпляры - не обязательно инстансы своих моделей - это может быть обьект-результат создания экземпляра, например window.VIEW.gallery - конструктор вьюшки, а window.EVENT.scroll - очередь задач (изменяемая) для отрабатывания при скролле.
 
+
 ## adapter
     new eAdapter(<name>, {
         processor: function(<self>, <node>) {},
@@ -19,6 +20,7 @@
     });
     ADAPTER[<name>].process(<node>);
 Суть адаптера - создавать представление для пользователя. Например дом-элемент на котором использовали адаптер `fileSize` показывает короткую запись (1gb, 5.4mb), но его .val аттрибут возвращает число-значение в байтах. Адаптеры для инпутов должны работать в обе стороны (установка отображения по .val и наоборот). Если при обьявлении адаптера указать селектор - элемент попадающий под такой селектор будет обрабатываться автоматически пр прогонке `ENGINE.processDom(<node>)`.
+
 
 ## conf
 Конф фактически не является выделенной моделью, однако правила его обьявления точно такие-же. Базовый конф выглядит так:
@@ -28,6 +30,7 @@
         project: {}
     }
 Далее его дополняют данные из соответствующих папок (как с моделями). Дописывать конф из других мест крайне нежелательно.
+
 
 ## editor
 Редактор - набор правил для управления базовым crud обьекта соответствующей серверной модели. Обьявление редактора выглядит так:
@@ -49,17 +52,22 @@
     ENGINE.prepEditor(<model>,<{data}>,<{customData}>);
 Суть которой в автоматическом создании editor с <type> create и update.
 
+
 ## editor2
 Актуальный вариант редактора. https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---editor2
+
 
 ## editorField
 https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---editorField
 
+
 ## event
 https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Event
 
+
 ## layer
 https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Layer
+
 
 ## log
 Логгер, вызывается вручную, хранит данные в localstorage, но с ограничением на кол-во записей. Конструктор:
@@ -84,7 +92,31 @@ https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Layer
 
     LOG[<name>].setTail(<true/false>);
 
+
 ## parse
+Парсер данных (аля parseInt, parseFloat) для произвольных типов.
+
+Пример:
+
+    new eParse('form', {
+        parse: function(obj) {
+            var form = new FormData();
+            
+            mapO(obj, function(val, key) {
+                if ( typeof(val) == 'object' && val.constructor == Array ) {
+                    form.append(key, val[0], val[1]);
+                } else {
+                    form.append(key, val);
+                }
+            });
+            
+            return form;
+        }
+    });
+
+    window.parseForm = PARSE.form;
+
+
 ## pop
 ## processor
 ## protocol
