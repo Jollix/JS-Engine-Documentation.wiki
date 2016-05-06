@@ -62,6 +62,28 @@ https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Event
 https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Layer
 
 ## log
+Логгер, вызывается вручную, хранит данные в localstorage, но с ограничением на кол-во записей. Конструктор:
+
+    new eLog(<name>, <items-limit>);
+    
+Пишем в лог:
+
+    LOG[<name>].write(<key>, <data>[, <{params}>]);
+    
+* key - строка - ключ
+* data - данные(произвольные)
+* params - словарь параметров, на данный момент использование одно - `{format:'obj'}` заставит при печати лога выводить `data` адекватно, если туда попал обьект
+
+Читаем лог:
+
+    LOG[<name>].read(<lines>);
+    
+Выводим `<lines>` последних записей
+
+Выставляем авточтение(tail):
+
+    LOG[<name>].setTail(<true/false>);
+
 ## parse
 ## pop
 ## processor
