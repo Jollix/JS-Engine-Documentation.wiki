@@ -155,8 +155,39 @@ https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Layer
 
 
 ## validator
-Валидатор dom-элементов на основании предоставленной функции или регулярного выражения
+Валидатор dom-элементов на основании предоставленной функции или регулярного выражения.
+Конструктор:
+
+    new eValidator(<name>, <checker>[, <is_custom>]);
+    
+* name - идентификатор валидатора
+* checker - функция принимающая значение, возвращающая true/false - результат валидации. Также можно просто передать просто регулярное выражение
+* is_custom - boolean, default: false, если поставить true вместо значения в <checker> прилетят self-ссылка на валидатор и все аргументы переданные при вызове.
+Подсветкой в таком случае также прийдется управлять вручную.
+
+Пример:
+
+    new eValidator('email', /^[-0-9a-z+_]+(?:\.[-0-9a-z+_]+)*@(?:[a-z0-9\-]+\.)+[-a-z0-9]{2,}$/i);
+    new eValidator('pwdMatch',function(self, t1, t2){
+        function check() {
+            return t1.val.rp(' ', '') != '' && t1.val == t2.val;
+        }
+        function match() {
+            self.runSingle(t1, check);
+            return self.runSingle(t2, check);
+        }
+        t1.onkeyup = match;
+        t2.onkeyup = match;
+        return match();
+    }, true);
+
+Пример использования:
+
+    if ( VALIDATOR.email(S('input')[0]) ) { alert('Ok'); }
+    
+Стоит отметить, что после первого вызова валидатора он прицепится на onkeyup инпута - таким образом подсветка остается интерактивной.
 
 
 ## view
 Конструктор отображения отдельно взятого обьекта. Также включает HTML-инжектор. Может быть прилинкован к `ORM` с целью автообновления.
+
