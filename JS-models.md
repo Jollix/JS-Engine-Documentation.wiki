@@ -145,6 +145,33 @@ https://github.com/Jollix/JS-Engine-Documentation/wiki/JS-models---Layer
 Конструктор svg. Позволяет нативно вставлять svg inplace в html или с base64 кодировкой на бекграунд dom-элемента.
 Умеет переписывать аргументы (fill например)
 
+Конструктор:
+
+    new eSvg(<name>, <content>, <{data}>);
+    
+* name - идентификатор
+* content - строка - код svg, не включая тег svg (только внутренности), обертка svg подставляется по факту генерации.
+* data - словарь параметров, содержит 2 пункта - `size` и `params`, где первый - размер в формате 'WIDTHxHEIGHT'('100x100'), второй - словарь аттрибутов для генерации svg.
+
+Пример обьявления:
+
+    new eSvg('mesh', '<path d="M1,2l1,-1l-1,-1l-1,1z"></path>' , { size: '2x2'});
+    new eSvg('closeModal', '<g><polyline fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#1469EB" stroke-width="2" stroke-miterlimit="10" points="1.1,1.3 11,11.3 1.1,21.3 	"></polyline><polyline fill-rule="evenodd" clip-rule="evenodd" fill="none" stroke="#1469EB" stroke-width="2" stroke-miterlimit="10" points="21.1,21.3 11.2,11.3 21.1,1.3 	"></polyline></g>', {
+        size: '22.2x22.4',
+        params: {
+            'enable-background':'new 0 0 22.2 22.4',
+            'xml:space':'preserve'
+        }
+    });
+
+Пример использования:
+    
+    var nodes = S('div');
+    SVG.mesh(nodes[0]);//- Добавляем как xml
+    SVG.mesh.bg(nodes[1]);//- Выставляем через стиль
+    SVG.mesh(nodes[2],{fill:'#f00'});//- xml, дописываем аттрибут fill
+    
+Важно: последний пример менее эффективный, т.к. в отличии от первых двух будет собран сзаново из строк, а не взят из кеша.
 
 ## table
 Старый вариант таблиц - не рассписываю - пора переходить на `table2`
